@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanketh M | Contact</title>
+  <meta name="description" content="Contact Sanketh M – Computer Science student at Bangalore Institute of Technology.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="wrap">
+      <a class="logo" href="index.html">Sanketh M</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="biodata.html">Biodata</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="wrap">
+      <h1 class="section-title">Contact</h1>
+      <p class="section-sub">Get in touch for opportunities, project ideas, or just to say hello.</p>
+
+      <div class="contact-box">
+        <h2>Let's talk</h2>
+        <p>Email is the quickest way to reach me.</p>
+        <a class="email-link" href="mailto:sankethm200517@gmail.com">sankethm200517@gmail.com</a>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:sankethm200517@gmail.com">Send an Email</a>
+          <button class="btn btn-secondary" id="copy" type="button">Copy Email</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Sanketh M · Bengaluru, India</span>
+      <span>Computer Science and Engineering, BIT</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy');
+      var email = 'sankethm200517@gmail.com';
+      function done() {
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = 'Copy Email'; }, 1800);
+      }
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(email).then(done);
+        } else {
+          var input = document.createElement('input');
+          input.value = email;
+          document.body.appendChild(input);
+          input.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(input);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
